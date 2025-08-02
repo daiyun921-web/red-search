@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: red-search-backend
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: cd backend && pip install -r requirements-lite.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./red_search.db
+      - key: SECRET_KEY
+        value: your-secret-key-here-change-this-in-production
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 30
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DEBUG
+        value: false
+      - key: APP_NAME
+        value: "Red Search API"
+      - key: APP_VERSION
+        value: "1.0.0"
